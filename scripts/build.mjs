@@ -17,10 +17,9 @@ import seloH from '../src/content/cases-v2/selo-h.mjs';
 import fiter from '../src/content/cases-v2/fiter.mjs';
 import vellumwire from '../src/content/cases-v2/vellumwire.mjs';
 import vellumwireDs from '../src/content/cases-v2/vellumwire-ds.mjs';
-import northpay from '../src/content/cases-v2/northpay.mjs';
 import { buildAssets } from './assets.mjs';
 
-const V2 = [medme, meaple, instivo, seloH, fiter, vellumwire, vellumwireDs, northpay];
+const V2 = [medme, meaple, instivo, seloH, fiter, vellumwire, vellumwireDs];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 

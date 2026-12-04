@@ -37,4 +37,6 @@ ErrorDocument 404 /404.html
 # Old PT contact URL (live before the rebuild) -> new slug
 <IfModule mod_alias.c>
   Redirect 301 /pt-br/contact/ /pt-br/contato/
+  Redirect 301 /work/northpay/ /work/
+  Redirect 301 /pt-br/work/northpay/ /pt-br/work/
 </IfModule>

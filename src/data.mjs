@@ -142,19 +142,6 @@ export const CASES = [
     alt: { en: 'Fiter website homepage', pt: 'Página inicial do site da Fiter' },
   },
   {
-    slug: 'northpay',
-    title: 'NorthPay',
-    home: 8,
-    filters: ['uiux'],
-    cat: { en: 'Product Concept', pt: 'Conceito de Produto' },
-    result: {
-      en: 'Concept: KYC onboarding in six visible steps',
-      pt: 'Conceito: onboarding KYC em seis etapas visíveis',
-    },
-    img: card('northpay', 1600, 1200),
-    alt: { en: 'NorthPay dashboard on laptop and tablet', pt: 'Painel NorthPay em notebook e tablet' },
-  },
-  {
     slug: 'selo-h',
     title: 'Selo H',
     home: 4,
