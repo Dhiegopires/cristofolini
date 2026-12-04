@@ -7,7 +7,7 @@ export default {
   en: {
     seoTitle: 'Fiter | HR site rebuilt for search | Dhiego Cristofolini',
     description:
-      'Product design case: Fiter\'s site rebuilt from a one-page template into 16 structured pages, two buyer paths and an SEO score from 22 to 100 in two weeks.',
+      'Product design case: Fiter\'s site rebuilt from a one-page template into 16 structured pages and two buyer paths in two weeks. Organic traffic nearly doubled in three months.',
     cat: 'Website · SEO · Information architecture',
     title: 'Fiter',
     sub: 'Fixing search before the redesign',
@@ -63,9 +63,10 @@ export default {
       title: 'At launch and three months later',
       text: 'Three months after launch, organic traffic had grown nearly 100%, and the site had its first conversion baseline: 2%.',
       stats: [
+        ['~2×', 'organic traffic in three months'],
+        ['2%', 'first measured conversion baseline'],
         ['22 → 100', 'SEO score at launch, all 7 categories'],
         ['1 → 16', 'pages fully structured'],
-        ['0 → 16', 'pages with schema markup'],
         ['3', 'leads attributed in the first weeks; the old site tracked none'],
       ],
       links: [['https://fiter.com.br', 'fiter.com.br']],
@@ -74,7 +75,7 @@ export default {
   pt: {
     seoTitle: 'Fiter | Site de RH feito para busca | Dhiego Cristofolini',
     description:
-      'Case de product design: o site da Fiter saiu de um template de uma página para 16 páginas, dois caminhos de compra e SEO de 22 para 100 em duas semanas.',
+      'Case de product design: o site da Fiter saiu de um template de uma página para 16 páginas e dois caminhos de compra em duas semanas. Tráfego orgânico quase dobrou em três meses.',
     cat: 'Site · SEO · Arquitetura de informação',
     title: 'Fiter',
     sub: 'Arrumar a busca antes do redesign',
@@ -130,9 +131,10 @@ export default {
       title: 'No lançamento e três meses depois',
       text: 'Três meses depois do lançamento, o tráfego orgânico tinha crescido quase 100%, e o site tinha a primeira base de conversão: 2%.',
       stats: [
+        ['~2×', 'tráfego orgânico em três meses'],
+        ['2%', 'primeiro baseline de conversão medido'],
         ['22 → 100', 'nota de SEO no lançamento, nas 7 categorias'],
         ['1 → 16', 'páginas estruturadas'],
-        ['0 → 16', 'páginas com schema'],
         ['3', 'leads atribuídos nas primeiras semanas; o site antigo não media nenhum'],
       ],
       links: [['https://fiter.com.br', 'fiter.com.br']],

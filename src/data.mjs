@@ -135,8 +135,8 @@ export const CASES = [
     filters: ['uiux', 'web'],
     cat: { en: 'Web Design · SEO', pt: 'Web Design · SEO' },
     result: {
-      en: 'SEO score from 22 to 100 in two weeks',
-      pt: 'Score de SEO de 22 para 100 em duas semanas',
+      en: 'Organic traffic nearly doubled in three months',
+      pt: 'Tráfego orgânico quase dobrou em três meses',
     },
     img: card('fiter', 1600, 1200),
     alt: { en: 'Fiter website homepage', pt: 'Página inicial do site da Fiter' },
