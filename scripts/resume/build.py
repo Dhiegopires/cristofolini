@@ -26,13 +26,13 @@ DATA = {
   'h': ['Links', 'Summary', 'Experience', 'Skills', 'Languages', 'Education'],
   'summary': [
    "Senior Product Designer with 7 years on B2B SaaS and healthtech products. I turn complex business rules and sensitive flows (scheduling, identity checks, held payments, multi-unit permissions) into flows people actually finish, working inside cross-functional teams of 5 to 10 with product and engineering.",
-   "Results: ~70% less configuration time in usability tests (Instivo), +6% checkout conversion in the first month (MedMe), 5x more leads in 30 days (Selo H). I build token-based design systems and write enough HTML, CSS and JavaScript to ship part of the front-end myself.",
+   "Results: ~70% less configuration time in usability tests (Instivo), +6% checkout conversion in the first month (MedMe), +65% conversion and 5x more leads in 30 days (Selo H). I build token-based design systems and write enough HTML, CSS and JavaScript to ship part of the front-end myself.",
   ],
   'jobs': [
    ('Aug 2025', 'Present', 'Senior Product Designer', 'Vellumwire', 'studio', 'Independent', 'Remote', [
     "Product design for SaaS and service-business clients, working with a front-end developer: design systems, product UI, checkout and lead flows.",
     "Built a four-layer token system (Core, Palette, Brand, Semantic): re-theming a client is a one-layer change with no component rewrites, cutting front-end delivery time by up to 70%. WCAG 2.2 AA across every component.",
-    "Selo H: redesigned the landing page and form flow of a certification platform in one week and wrote the front-end. 5x more leads in 30 days, bounce rate down 40%.",
+    "Selo H: redesigned the landing page and form flow of a certification platform in one week and wrote the front-end. +65% conversion rate, 5x more leads in 30 days, bounce rate down 40%.",
     "Fiter: set up the measurement that didn't exist, then rebuilt the site. Organic traffic up nearly 100% in three months, with a 2% conversion baseline.",
    ]),
    ('Jan 2025', 'Aug 2025', 'Senior Product Designer', 'MedMe Saúde', 'contractor', 'Contractor', 'Remote', [
@@ -81,13 +81,13 @@ DATA = {
   'h': ['Links', 'Resumo', 'Experiência', 'Habilidades', 'Idiomas', 'Formação'],
   'summary': [
    "Product Designer Sênior com 7 anos em produtos SaaS B2B e healthtech. Transformo regra de negócio complexa e fluxo sensível (agendamento, verificação de identidade, pagamento retido, permissões entre unidades) em fluxo que as pessoas conseguem terminar, trabalhando dentro de times multidisciplinares de 5 a 10 pessoas com produto e engenharia.",
-   "Resultados: ~70% menos tempo de configuração em teste de usabilidade (Instivo), +6% de conversão no checkout no primeiro mês (MedMe), 5x mais leads em 30 dias (Selo H). Construo design systems baseados em tokens e escrevo HTML, CSS e JavaScript o suficiente para entregar parte do front-end eu mesmo.",
+   "Resultados: ~70% menos tempo de configuração em teste de usabilidade (Instivo), +6% de conversão no checkout no primeiro mês (MedMe), +65% de conversão e 5x mais leads em 30 dias (Selo H). Construo design systems baseados em tokens e escrevo HTML, CSS e JavaScript o suficiente para entregar parte do front-end eu mesmo.",
   ],
   'jobs': [
    ('Ago 2025', 'Presente', 'Product Designer Sênior', 'Vellumwire', 'studio', 'Independente', 'Remoto', [
     "Product design para clientes SaaS e de serviços, junto com um desenvolvedor front-end: design systems, UI de produto, fluxos de checkout e de captação.",
     "Construí um sistema de tokens em quatro camadas (Core, Palette, Brand, Semantic): trocar o tema de um cliente é mudança em uma camada, sem reescrever componente, reduzindo em até 70% o tempo de entrega de front-end. WCAG 2.2 AA em todo componente.",
-    "Selo H: redesenhei a landing page e o fluxo de formulário de uma plataforma de certificação em uma semana e escrevi o front-end. 5x mais leads em 30 dias, bounce rate 40% menor.",
+    "Selo H: redesenhei a landing page e o fluxo de formulário de uma plataforma de certificação em uma semana e escrevi o front-end. +65% de conversão, 5x mais leads em 30 dias, bounce rate 40% menor.",
     "Fiter: implantei a medição que não existia e depois refiz o site. Tráfego orgânico quase 100% maior em três meses, com baseline de 2% de conversão.",
    ]),
    ('Jan 2025', 'Ago 2025', 'Product Designer Sênior', 'MedMe Saúde', 'contractor', 'Contrato', 'Remoto', [
