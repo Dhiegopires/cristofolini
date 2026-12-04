@@ -1,163 +1,133 @@
-"""Builds the résumé HTML (EN + PT) that print.mjs turns into the PDFs.
-Layout replicates the original WeasyPrint résumé; text matches cv.md and
-the site (2026-10-27 corrections: no 'Founder', no +35% projection)."""
-import html, os
+"""Single source for the résumé (EN + PT).
+
+Writes EN.html / PT.html (print.mjs turns them into the PDFs) and the
+`html` field of src/content/pages/resume.{en,pt}.json (the /resume page),
+so the PDF and the site never drift apart again.
+
+2026-12-04 rewrite: two pages, product work first, one line per older role,
+no SEO/web-ops filler, no contract-type filter in the header. Figures are
+only the ones Dhiego confirmed (see cv.md): ~70% config time and 5x unit
+setup (Instivo tests), +6% checkout (MedMe), 5x leads / -40% bounce
+(Selo H), ~100% organic traffic (Fiter), up to 70% front-end delivery.
+"""
+import html, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
 e = html.escape
+
+LINKS = [('Portfolio', 'https://cristofolini.site/'), ('LinkedIn', 'https://linkedin.com/in/dhiego-cristofolini')]
 
 DATA = {
  'EN': {
   'lang': 'en',
-  'contact': ['Email: dhiegopiresc@gmail.com', 'Phone: +55 41 99628 9002', 'Location: Curitiba, Brazil', 'Remote · Contract / B2B / EOR'],
-  'h': ['Portfolio & Social', 'Summary', 'Experience', 'Skills', 'Languages', 'Education'],
-  'links': [('Portfolio', 'https://cristofolini.site/'), ('LinkedIn', 'https://linkedin.com/in/dhiego-cristofolini'), ('Behance', 'https://behance.net/dhiegopires')],
+  'tag': 'Senior Product Designer · B2B SaaS & Healthtech · Complex flows, design systems, conversion',
+  'contact': ['dhiegopiresc@gmail.com', '+55 41 99628 9002', 'Curitiba, Brazil', 'Remote'],
+  'h': ['Links', 'Summary', 'Experience', 'Skills', 'Languages', 'Education'],
   'summary': [
-   "Senior Product Designer with 7 years building SaaS, B2B, B2C, and B2B2C products, working end to end across Product Discovery, UX Research, Interaction Design, UI Design, and Design Systems.",
-   "Some results I carry with me: I redesigned Selo H's landing page and form in one week, generating 5x more leads in 30 days and cutting bounce rate 40%. At Instivo, I translated complex business rules into a rule engine, measuring in real usability testing a ~70% reduction in configuration time. At MedMe, I measured a +6% checkout conversion lift in month one. And I grew Fiter's organic traffic by nearly 100% in three months, implementing measurement that didn't exist before.",
-   "I built a four-layer design token architecture that cuts front-end delivery time by up to 70%, apply WCAG 2.2 AA across every component I build, and have hands-on knowledge of HTML, CSS, JavaScript, WordPress, and Webflow beyond the design tool. I've coordinated cross-functional teams of 5-10 people (engineering, product, QA, scrum), including mentoring junior designers.",
+   "Senior Product Designer with 7 years on B2B SaaS and healthtech products. I turn complex business rules and sensitive flows (scheduling, identity checks, held payments, multi-unit permissions) into flows people actually finish, working inside cross-functional teams of 5 to 10 with product and engineering.",
+   "Results: ~70% less configuration time in usability tests (Instivo), +6% checkout conversion in the first month (MedMe), 5x more leads in 30 days (Selo H). I build token-based design systems and write enough HTML, CSS and JavaScript to ship part of the front-end myself.",
   ],
   'jobs': [
-   ('AUG 2025 – Present', 'Senior Product Designer, Vellumwire (Independent)', [
-    "Product design for international SaaS clients, from discovery to production-ready UI: onboarding, dashboards, pricing, checkout, landing pages, institutional sites, organic traffic strategy, digital presence, and e-commerce, using a User Experience metrics strategy.",
-    "Redesigned Selo H's landing page and form in one week, writing the front-end myself, generating 5x more leads in 30 days and cutting bounce rate 40%.",
-    "Applied WCAG 2.2 AA across every design system component, documented in specs and validated through accessibility audits.",
-    "Implemented performance measurement that didn't exist before, defined SEO and growth strategy, and grew organic traffic by nearly 100% in three months, establishing a 2% conversion rate as a measurable baseline for the first time.",
-    "Built a component library and four-layer token design system, ready to serve multiple client styles by swapping only tokens and component versions, even when the change is structural; cuts front-end delivery time by up to 70% and reduces layout errors when coding with AI.",
-    "Lead research, define flows, information architecture, and prototyping in partnership with product and engineering stakeholders, validating solutions before delivery.",
+   ('Aug 2025', 'Present', 'Senior Product Designer', 'Vellumwire', 'studio', 'Independent', 'Remote', [
+    "Product design for SaaS and service-business clients, working with a front-end developer: design systems, product UI, checkout and lead flows.",
+    "Built a four-layer token system (Core, Palette, Brand, Semantic): re-theming a client is a one-layer change with no component rewrites, cutting front-end delivery time by up to 70%. WCAG 2.2 AA across every component.",
+    "Selo H: redesigned the landing page and form flow of a certification platform in one week and wrote the front-end. 5x more leads in 30 days, bounce rate down 40%.",
+    "Fiter: set up the measurement that didn't exist, then rebuilt the site. Organic traffic up nearly 100% in three months, with a 2% conversion baseline.",
    ]),
-   ('JAN 2025 – AUG 2025', 'Senior Product Designer, MedMe Saúde (Contractor)', [
-    "Designed an on-demand healthcare platform from zero (patients book in-home visits with independent healthcare professionals), including identity verification, escrow payment, and three-sided accountability between patient, professional, and clinic.",
-    "Measured a +6% checkout conversion lift in month one after progressive disclosure and field reduction from 20+ to 12-14 fields, informed by Baymard benchmarks.",
-    "Built a responsive design system for scheduling and clinical dashboards, consistent across web and mobile.",
-    "Ran research and usability testing with patients and healthcare professionals, defining flows and prototyping validated solutions before delivery.",
-    "Collaborated with a cross-functional team of 4 engineers and 3 marketing.",
+   ('Jan 2025', 'Aug 2025', 'Senior Product Designer', 'MedMe Saúde', 'contractor', 'Contractor', 'Remote', [
+    "Led the design of home and in-clinic booking for appointments and exams inside a clinic ecommerce, and worked on the ecommerce restructure. Team of 4 engineers and 3 marketing.",
+    "Interviews (10+) and usability tests with patients and healthcare professionals showed the blocker was the order of decisions. Reordered booking so the clinic comes last and only clinics covering every requested service appear.",
+    "Designed home-visit safety: codes exchanged at each handoff (clinic, professional, patient), identity verification, and payment held until the patient confirms the visit ended.",
+    "Checkout: progressive disclosure and 20+ fields cut to 12–14, based on Baymard benchmarks. +6% conversion measured in the first month.",
+    "Responsive design system for booking and clinical dashboards, web and mobile.",
    ]),
-   ('JAN 2024 – DEC 2024', 'Product Designer, Freelance', [
-    "Built Catalise Capital's site entirely in code, with no visual builder, and published ABGI's site on WordPress: theming, content structure, and on-page performance.",
-    "Delivered Product Design, Web Design, and branding projects for businesses and startups at different stages of maturity.",
-    "Led discovery, defined requirements, and structured information architecture before any visual decisions.",
-    "Delivered responsive interfaces focused on performance, usability, and conversion, aligned to each client's business needs.",
+   ('Jan 2024', 'Dec 2024', 'Product Designer', 'Independent', 'consulting', 'Freelance', 'Remote', [
+    "Product, web and brand projects for startups and small businesses. Built Catalise Capital's site in code and ABGI's on WordPress.",
    ]),
-   ('JUN 2023 – DEC 2023', 'Product Designer, Instivo (Contractor)', [
-    "Worked across multiple squads within the Instivo product, in parallel with other designers responsible for distinct modules of the same system.",
-    "Introduced token architecture and a scalable design system at Instivo, building and refining components incrementally, which was later adopted by the rest of the design team.",
-    "Designed, together with the design team, the product's complete docking module: registration, calendar, vehicle records, maintenance, parking, driver-to-vehicle assignment, and inventory.",
-    "Translated complex business rules into a four-part rule engine that connects and underpins this module and others across the system.",
-    "Measured in usability testing with real users a ~70% reduction in configuration time and 5x faster setup and activation of a new unit.",
-    "Designed multiple analytics dashboards within the product, covering operational and managerial views for different user profiles.",
-    "Led discovery and interviews with retail managers, partnering with the PM, translating governance logic into intuitive operational flows.",
+   ('Jun 2023', 'Dec 2023', 'Product Designer', 'Instivo', 'contractor', 'Contractor', 'Remote', [
+    "Multi-unit retail SaaS: replaced six disconnected tools with a card-linked entity architecture and a four-part rule engine that lets operators set thresholds, access and restocking without IT.",
+    "Usability tests with real users: ~70% less configuration time and 5x faster setup of a new unit.",
+    "Designed the full docking module (scheduling, vehicles, maintenance, parking, driver assignment, inventory) and operational and managerial dashboards, across squads with other designers.",
+    "Introduced a four-layer token architecture that the rest of the design team adopted. When mobile was added mid-project, the responsive layer was already in place.",
+    "Led discovery interviews with retail managers alongside the PM.",
    ]),
-   ('JUN 2022 – JUN 2023', 'Product Designer, Nineblocks (Contractor)', [
-    "Developed landing pages and web and mobile interfaces focused on conversion for fan-token and NFT digital platforms.",
-    "Created 2D illustration and iconography for product and visual identity.",
-    "Applied UI design and user experience principles across platform evolution, in collaboration with product and marketing teams.",
+   ('Jun 2022', 'Jun 2023', 'Product Designer', 'Nineblocks', 'contractor', 'Contractor', 'Remote', [
+    "Product screens and landing pages for fan-token and NFT platforms on web and mobile, plus illustration and iconography.",
    ]),
-   ('JAN 2022 – JUN 2022', 'UI/UX Designer, Vega I.T (Contractor)', [
-    "Developed high-conversion sites and contributed to UX/UI for a guest-facing product covering the full guest journey: booking, ratings, in-room service requests, TV, internet, and hotel services.",
-    "Also worked on the application's front-end for an extended period, covering operational needs when demand required it, in addition to design work.",
-    "Developed social media campaigns for clients, in addition to product work.",
-    "Developed booking portals and internal management tools for the hospitality tech segment.",
-    "Structured journeys and flows for operational applications, with reusable interface components and patterns across products.",
-    "Collaborated with a pool of approximately 20 developers organized into on-demand teams.",
+   ('Jan 2022', 'Jun 2022', 'UI/UX Designer', 'Vega I.T.', 'contractor', 'Contractor', 'Remote', [
+    "Booking portals, internal tools and a guest-facing hotel app (booking, ratings, in-room requests) with a pool of ~20 developers. Covered front-end when demand required it.",
    ]),
-   ('JUN 2019 – DEC 2021', 'Product Designer, Ensight (Contractor)', [
-    "Led the end-to-end product design process (research, discovery, prototyping, UI, and handoff) for B2B SaaS products, on a team of 5.",
-    "Designed Meaple, an app combining event discovery, social coordination, ticketing, and in-event payment into one product, with discovery, research, and competitive analysis (13 competitors mapped), defining personas and priorities before any wireframe.",
-    "Prototyped solutions and validated design decisions through A/B testing before handoff to development.",
-    "Designed QuaQ, an audience data-capture product for TV networks: the host invites viewers to answer a live questionnaire, entering them for prizes in exchange for their response.",
-    "Designed Facto, a marketplace connecting local small business owners with service professionals: profiles with portfolio, ratings, ranking, and social proof, service listings, and an in-app chat to handle the entire process. Designed with the professional's needs at the center, using gamification to drive profile completion and engagement in exchange for more visibility and clients. Delivered the full design in one week under a tight deadline, immediately following the research phase.",
-    "Delivered documented interface components and specs across the Meaple ecosystem.",
-    "Collaborated with product and development teams on the continuous evolution of the solutions.",
+   ('Jun 2019', 'Dec 2021', 'Product Designer', 'Ensight', 'contractor', 'Contractor', 'On-site', [
+    "Led product design from research to MVP on a team of 5 for three products: Meaple (events, ticketing, payments), QuaQ (live audience data for TV networks) and Facto (marketplace for local service professionals).",
+    "Mapped 13 competitors for Meaple and validated design decisions with A/B tests before handoff. Shipped Facto's full design in one week, right after research.",
    ]),
   ],
   'skills': [
-   ('Front-End & Performance', "Production HTML, CSS, JavaScript · Performance and SEO playbook: inline CSS removal, CDN configuration, media optimization · WordPress and Webflow, end to end"),
-   ('Design Systems & Governance', "Design tokens and advanced token architecture (Core, Palette, Brand, Semantic) · Atomic design · Style guides and Storybook-style documentation · Scalable design systems and component libraries · WCAG 2.2 AA, accessibility, and inclusive design · Design QA and implementation audits"),
-   ('Research & Strategy', "Product discovery, desk research, and UX research · Market research, personas, and empathy mapping · Contextual inquiry / field studies · User interviews · Journey mapping, opportunity framing, and competitive analysis · Jobs-to-be-done · UX writing (PT-BR)"),
-   ('Ideation & Validation', "Design thinking · Design sprints · Card sorting and tree testing · Heuristic evaluation · First-click testing · Usability testing · User flows, information architecture, visual design, and interaction design · Rapid prototyping and microinteractions · A/B testing"),
-   ('Business Rules & Regulated Flows', "Translating business rules into customer-centered journeys · Service blueprints and end-to-end flows · Regulated, sensitive flows (identity verification, escrow payment) · Requirements gathering and functional specifications"),
-   ('Collaboration & Leadership', "Coordinating cross-functional teams of 5-10 (engineering, product, QA, scrum) · Mentoring junior designers · Product OKR/KPI definition · Design-to-development handoff and spec documentation · Agile / Scrum · Stakeholder management"),
-   ('Tools', "Figma, FigJam, Miro, Framer, ProtoPie, Penpot · Adobe Creative Cloud · Google Analytics, Hotjar, Maze · Jira, Trello, Notion · AI-assisted workflows (Claude, Claude Code, Cursor, Antigravity, Lovable, Gemini, ChatGPT)"),
+   ('Product design', "Discovery, user interviews, usability testing, A/B testing · Flows and information architecture · Interaction and visual design · Prototyping"),
+   ('Design systems', "Token architecture · Component libraries and documentation · WCAG 2.2 AA · Design QA"),
+   ('Collaboration', "Working with PM and engineering · Handoff specs · Mentoring junior designers · Agile / Scrum"),
+   ('Front-end', "HTML, CSS, JavaScript · WordPress, Webflow"),
+   ('Tools', "Figma, FigJam, ProtoPie, Framer · Maze, Hotjar, Google Analytics · Jira, Notion · Claude Code and Cursor in the design-to-code workflow"),
   ],
   'languages': "Portuguese (native) · English (C1-C2)",
-  'edu': ('2013 – 2017', "Bachelor's Degree in Design", "Universidade Federal de Santa Catarina (UFSC), Florianópolis, Brazil"),
+  'edu': ('2013', '2017', "Bachelor's Degree in Design", "Universidade Federal de Santa Catarina (UFSC), Florianópolis, Brazil"),
+  'site': {'download': 'Download CV', 'hint': 'Opens your browser\'s print dialog. Choose "Save as PDF."', 'social': 'Portfolio and links', 'present': 'Present'},
  },
  'PT': {
   'lang': 'pt-BR',
-  'contact': ['E-mail: dhiegopiresc@gmail.com', 'Telefone: +55 41 99628 9002', 'Localização: Curitiba, Brasil', 'Remoto · Contrato / B2B / PJ / EOR'],
-  'h': ['Portfólio & Redes', 'Resumo', 'Experiência', 'Habilidades e Qualificações', 'Idiomas', 'Formação'],
-  'links': [('Portfólio', 'https://cristofolini.site/'), ('LinkedIn', 'https://linkedin.com/in/dhiego-cristofolini'), ('Behance', 'https://behance.net/dhiegopires')],
+  'tag': 'Product Designer Sênior · SaaS B2B e Healthtech · Fluxos complexos, design systems, conversão',
+  'contact': ['dhiegopiresc@gmail.com', '+55 41 99628 9002', 'Curitiba, Brasil', 'Remoto'],
+  'h': ['Links', 'Resumo', 'Experiência', 'Habilidades', 'Idiomas', 'Formação'],
   'summary': [
-   "Senior Product Designer com 7 anos de experiência no desenvolvimento de produtos digitais SaaS, B2B, B2C e B2B2C, atuando de ponta a ponta em Product Discovery, UX Research, Interaction Design, UI Design e Design Systems.",
-   "Alguns resultados que carrego comigo: redesenhei a landing page e o formulário da Selo H em uma semana, gerando 5x mais leads em 30 dias e reduzindo o bounce rate em 40%. Na Instivo, traduzi regra de negócio complexa em um motor de regras, medindo em teste de usabilidade real uma redução de ~70% no tempo de configuração. Na MedMe, medi +6% de conversão no checkout já no primeiro mês. E aumentei o tráfego orgânico da Fiter em quase 100% em três meses, implantando medição que não existia antes.",
-   "Construí uma arquitetura de design tokens em quatro camadas que reduz em até 70% o tempo de entrega de front-end, aplico WCAG 2.2 AA em todo componente que crio, e tenho conhecimento prático de HTML, CSS, JavaScript, WordPress e Webflow além da ferramenta de design. Já coordenei times multidisciplinares de 5 a 10 pessoas (engenharia, produto, QA, agilista), incluindo mentoria de designers juniores.",
+   "Product Designer Sênior com 7 anos em produtos SaaS B2B e healthtech. Transformo regra de negócio complexa e fluxo sensível (agendamento, verificação de identidade, pagamento retido, permissões entre unidades) em fluxo que as pessoas conseguem terminar, trabalhando dentro de times multidisciplinares de 5 a 10 pessoas com produto e engenharia.",
+   "Resultados: ~70% menos tempo de configuração em teste de usabilidade (Instivo), +6% de conversão no checkout no primeiro mês (MedMe), 5x mais leads em 30 dias (Selo H). Construo design systems baseados em tokens e escrevo HTML, CSS e JavaScript o suficiente para entregar parte do front-end eu mesmo.",
   ],
   'jobs': [
-   ('AGO 2025 – Presente', 'Product Designer Sênior, Vellumwire (Independente)', [
-    "Product design para clientes SaaS internacionais, de discovery a UI de produção: onboarding, dashboards, pricing, checkout, landing pages, sites institucionais, estratégia de tráfego orgânico, presença digital e e-commerce, utilizando estratégia de métrica de User Experience.",
-    "Redesenhei a landing page e o formulário da Selo H em uma semana, escrevendo o front-end eu mesmo, gerando 5x mais leads em 30 dias e reduzindo o bounce rate em 40%.",
-    "Apliquei WCAG 2.2 AA em todo componente de design system, documentado em spec e validado por auditoria de acessibilidade.",
-    "Implantei medição de performance que não existia, defini a estratégia de SEO e crescimento, e aumentei o tráfego orgânico em quase 100% em três meses, estabelecendo uma taxa de conversão de 2% como baseline mensurável pela primeira vez.",
-    "Construí uma biblioteca de componentes e design system em quatro camadas de tokens, pronta pra atender múltiplos estilos de cliente trocando só token e versão de componente, mesmo quando a mudança é estrutural; reduz em até 70% o tempo de entrega de front-end e o erro de layout ao codar com IA.",
-    "Conduzo pesquisa, defino fluxo, arquitetura de informação e prototipação em parceria com stakeholders de produto e engenharia, validando solução antes da entrega.",
+   ('Ago 2025', 'Presente', 'Product Designer Sênior', 'Vellumwire', 'studio', 'Independente', 'Remoto', [
+    "Product design para clientes SaaS e de serviços, junto com um desenvolvedor front-end: design systems, UI de produto, fluxos de checkout e de captação.",
+    "Construí um sistema de tokens em quatro camadas (Core, Palette, Brand, Semantic): trocar o tema de um cliente é mudança em uma camada, sem reescrever componente, reduzindo em até 70% o tempo de entrega de front-end. WCAG 2.2 AA em todo componente.",
+    "Selo H: redesenhei a landing page e o fluxo de formulário de uma plataforma de certificação em uma semana e escrevi o front-end. 5x mais leads em 30 dias, bounce rate 40% menor.",
+    "Fiter: implantei a medição que não existia e depois refiz o site. Tráfego orgânico quase 100% maior em três meses, com baseline de 2% de conversão.",
    ]),
-   ('JAN 2025 – AGO 2025', 'Product Designer Sênior, MedMe Saúde (Contrato)', [
-    "Desenhei do zero uma plataforma de saúde on-demand (paciente agenda visita domiciliar com profissional de saúde independente), incluindo verificação de identidade, pagamento em escrow e responsabilização de três lados entre paciente, profissional e clínica.",
-    "Medi +6% de conversão no checkout já no primeiro mês após progressive disclosure e redução de 20+ para 12-14 campos, informado por benchmarks Baymard.",
-    "Construí um design system responsivo para agendamento e dashboards clínicos, consistente entre plataformas web e mobile.",
-    "Conduzi pesquisa e teste de usabilidade com pacientes e profissionais de saúde, definindo fluxo e prototipando solução validada antes da entrega.",
-    "Colaborei com um time multidisciplinar de 4 engenheiros e 3 pessoas de marketing.",
+   ('Jan 2025', 'Ago 2025', 'Product Designer Sênior', 'MedMe Saúde', 'contractor', 'Contrato', 'Remoto', [
+    "Liderei o design do agendamento de consultas e exames, em casa ou na clínica, dentro de um ecommerce de clínicas, e participei da reestruturação do ecommerce. Time de 4 engenheiros e 3 pessoas de marketing.",
+    "Entrevistas (10+) e testes de usabilidade com pacientes e profissionais de saúde mostraram que o problema era a ordem das decisões. Reordenei o agendamento: a clínica vem por último e só aparecem clínicas que fazem todos os serviços pedidos.",
+    "Desenhei a segurança da visita em casa: códigos trocados em cada passagem (clínica, profissional, paciente), verificação de identidade e pagamento retido até o paciente confirmar o fim da visita.",
+    "Checkout: revelação progressiva e de 20+ para 12–14 campos, com base em benchmarks Baymard. +6% de conversão medido no primeiro mês.",
+    "Design system responsivo para agendamento e dashboards clínicos, web e mobile.",
    ]),
-   ('JAN 2024 – DEZ 2024', 'Product Designer, Freelance', [
-    "Construí o site da Catalise Capital inteiro em código, sem construtor visual, e publiquei o site da ABGI em WordPress: theming, estrutura de conteúdo e performance on-page.",
-    "Desenvolvi projetos de Product Design, Web Design e branding para empresas e startups em diferentes estágios de maturidade.",
-    "Conduzi discovery, defini requisito e arquitetura de informação antes de qualquer decisão visual.",
-    "Entreguei interfaces responsivas com foco em performance, usabilidade e conversão, alinhadas à necessidade de negócio de cada cliente.",
+   ('Jan 2024', 'Dez 2024', 'Product Designer', 'Independente', 'consulting', 'Freelance', 'Remoto', [
+    "Projetos de produto, web e marca para startups e pequenas empresas. Construí o site da Catalise Capital em código e o da ABGI em WordPress.",
    ]),
-   ('JUN 2023 – DEZ 2023', 'Product Designer, Instivo (Contrato)', [
-    "Atuei em múltiplas squads dentro do produto Instivo, em paralelo com outros designers responsáveis por módulos distintos do mesmo sistema.",
-    "Introduzi a arquitetura de tokens e design system escalável na Instivo, criando e ajustando componentes de forma incremental, que passou a ser adotada pelos demais designers do time.",
-    "Desenhei, em conjunto com o time de design, o módulo completo de docking do produto: cadastro, calendário, registro de veículo, manutenção, parking, atrelamento de condutor a veículo e estoque.",
-    "Traduzi regra de negócio complexa em um motor de regras de quatro partes, responsável por conectar e sustentar esse módulo e os demais do sistema.",
-    "Medi em teste de usabilidade com usuário real uma redução de ~70% no tempo de configuração e 5x mais velocidade para estruturar e ativar uma unidade nova.",
-    "Desenhei múltiplos dashboards analíticos dentro do produto, cobrindo visão operacional e gerencial para diferentes perfis de usuário.",
-    "Liderei discovery e entrevistas com gestores de varejo, em parceria com o PM, traduzindo lógica de governança em fluxo operacional intuitivo.",
+   ('Jun 2023', 'Dez 2023', 'Product Designer', 'Instivo', 'contractor', 'Contrato', 'Remoto', [
+    "SaaS de varejo multiunidade: substituí seis ferramentas desconectadas por uma arquitetura de entidades ligadas por cards e um motor de regras de quatro partes que deixa o operador configurar limites, acessos e reposição sem TI.",
+    "Testes de usabilidade com usuários reais: ~70% menos tempo de configuração e 5x mais rápido para ativar uma unidade nova.",
+    "Desenhei o módulo completo de docking (agenda, veículos, manutenção, pátio, atrelamento de condutor, estoque) e dashboards operacionais e gerenciais, entre squads com outros designers.",
+    "Introduzi uma arquitetura de tokens em quatro camadas que o resto do time de design adotou. Quando o mobile entrou no meio do projeto, a camada responsiva já estava pronta.",
+    "Liderei entrevistas de discovery com gestores de varejo junto com o PM.",
    ]),
-   ('JUN 2022 – JUN 2023', 'Product Designer, Nineblocks (Contrato)', [
-    "Desenvolvi landing pages e interfaces web e mobile focadas em conversão para plataformas digitais de fan tokens e NFTs.",
-    "Criei ilustração 2D e iconografia para identidade visual e produto.",
-    "Apliquei princípios de UI Design e experiência do usuário na evolução das plataformas, em colaboração com equipes de produto e marketing.",
+   ('Jun 2022', 'Jun 2023', 'Product Designer', 'Nineblocks', 'contractor', 'Contrato', 'Remoto', [
+    "Telas de produto e landing pages para plataformas de fan tokens e NFT, web e mobile, além de ilustração e iconografia.",
    ]),
-   ('JAN 2022 – JUN 2022', 'UI/UX Designer, Vega I.T (Contrato)', [
-    "Desenvolvi sites de alta conversão e contribuí com UI/UX de um produto voltado ao hóspede cobrindo a jornada completa: reserva, avaliação, pedidos no quarto, TV, internet e serviços do hotel.",
-    "Atuei também no front-end da aplicação por um período extenso, cobrindo a operação quando a demanda exigia, além do trabalho de design.",
-    "Desenvolvi campanhas de mídia social para clientes, além do trabalho de produto.",
-    "Desenvolvi portais de reserva e ferramentas internas de gestão para o segmento de hospitality tech.",
-    "Estruturei jornadas e fluxos para aplicações operacionais, com componentes e padrões de interface reutilizáveis entre os produtos.",
-    "Colaborei com um pool de aproximadamente 20 desenvolvedores organizados em times por demanda.",
+   ('Jan 2022', 'Jun 2022', 'UI/UX Designer', 'Vega I.T.', 'contractor', 'Contrato', 'Remoto', [
+    "Portais de reserva, ferramentas internas e um app de hotel para o hóspede (reserva, avaliação, pedidos no quarto) com um pool de ~20 desenvolvedores. Cobri front-end quando a demanda pediu.",
    ]),
-   ('JUN 2019 – DEZ 2021', 'Product Designer, Ensight (Contrato)', [
-    "Liderei o processo de product design de ponta a ponta (research, discovery, prototipação, UI e handoff) para produtos SaaS B2B, em um time de 5 pessoas.",
-    "Desenhei o Meaple, app que junta descoberta de evento, coordenação social, ticketing e pagamento no evento em um só produto, com discovery, research e análise competitiva (13 concorrentes mapeados), definindo persona e prioridade antes de qualquer wireframe.",
-    "Prototipei solução e validei decisão de design com teste A/B antes do handoff para desenvolvimento.",
-    "Desenhei o QuaQ, produto de captação de dados de audiência para redes de TV: o apresentador convida o telespectador a responder questionário ao vivo, e em troca da resposta concorre a prêmios.",
-    "Desenhei o Facto, marketplace que conecta pequeno empresário local a profissional de serviço: perfil com portfólio, avaliação, ranking e prova social, cadastro de serviço oferecido, e chat interno pra conduzir todo o processo dentro do app. Desenho focado no profissional, com gamificação pra incentivar conclusão de perfil e engajamento em troca de mais visibilidade e cliente. Entreguei o design completo em uma semana, sob prazo apertado, logo após a etapa de research.",
-    "Entreguei componentes e especificações de interface documentadas para o ecossistema Meaple.",
-    "Colaborei com times de produto e desenvolvimento na evolução contínua das soluções digitais.",
+   ('Jun 2019', 'Dez 2021', 'Product Designer', 'Ensight', 'contractor', 'Contrato', 'Presencial', [
+    "Liderei product design da pesquisa ao MVP, em um time de 5, para três produtos: Meaple (eventos, ingressos, pagamento), QuaQ (dados de audiência ao vivo para redes de TV) e Facto (marketplace de profissionais de serviço locais).",
+    "Mapeei 13 concorrentes para o Meaple e validei decisões de design com testes A/B antes do handoff. Entreguei o design completo do Facto em uma semana, logo após a pesquisa.",
    ]),
   ],
   'skills': [
-   ('Front-End & Performance', "HTML, CSS, JavaScript em produção · Playbook de performance e SEO: remoção de CSS inline, configuração de CDN, otimização de mídia · WordPress e Webflow, ponta a ponta"),
-   ('Design Systems & Governança', "Design tokens e arquitetura avançada de tokens (Core, Palette, Brand, Semantic) · Atomic design · Style guides e documentação tipo Storybook · Design systems escaláveis e bibliotecas de componentes · WCAG 2.2 AA, acessibilidade e inclusive design · Design QA e auditorias de implementação"),
-   ('Pesquisa & Estratégia', "Product discovery, desk research e UX research · Market research, personas e empathy mapping · Contextual inquiry / field studies · Entrevistas com usuário · Journey mapping, opportunity framing e análise competitiva · Jobs-to-be-done · UX writing (PT-BR)"),
-   ('Ideação & Validação', "Design thinking · Design sprints · Card sorting e tree testing · Heuristic evaluation · First-click testing · Testes de usabilidade · User flows, arquitetura da informação, design visual e desenho de interação · Rapid prototyping e microinteractions · A/B testing"),
-   ('Regras de Negócio & Fluxos Regulados', "Tradução de regras de negócio em jornadas centradas no cliente · Service blueprints e fluxos ponta a ponta · Fluxos regulados e sensíveis (verificação de identidade, pagamento em escrow) · Levantamento de requisitos e especificações funcionais"),
-   ('Colaboração & Liderança', "Coordenação de times multidisciplinares de 5-10 pessoas (engenharia, produto, QA, agilista) · Mentoria de designers juniores · Definição de OKR/KPI de produto · Handoff design-desenvolvimento e documentação de specs · Agile / Scrum · Gestão de stakeholders"),
-   ('Ferramentas & Workflow', "Figma, FigJam, Miro, Framer, ProtoPie, Penpot · Adobe Creative Cloud · Google Analytics, Hotjar, Maze · Jira, Trello, Notion · Fluxos com IA (Claude, Claude Code, Cursor, Antigravity, Lovable, Gemini, ChatGPT)"),
+   ('Product design', "Discovery, entrevistas, teste de usabilidade, teste A/B · Fluxos e arquitetura de informação · Design de interação e visual · Prototipação"),
+   ('Design systems', "Arquitetura de tokens · Bibliotecas de componentes e documentação · WCAG 2.2 AA · Design QA"),
+   ('Colaboração', "Trabalho com PM e engenharia · Specs de handoff · Mentoria de designers juniores · Agile / Scrum"),
+   ('Front-end', "HTML, CSS, JavaScript · WordPress, Webflow"),
+   ('Ferramentas', "Figma, FigJam, ProtoPie, Framer · Maze, Hotjar, Google Analytics · Jira, Notion · Claude Code e Cursor no fluxo design-código"),
   ],
   'languages': "Português (nativo) · Inglês (C1-C2)",
-  'edu': ('2013 – 2017', "Bacharelado em Design", "Universidade Federal de Santa Catarina (UFSC), Florianópolis – Brasil"),
+  'edu': ('2013', '2017', "Bacharelado em Design", "Universidade Federal de Santa Catarina (UFSC), Florianópolis, Brasil"),
+  'site': {'download': 'Baixar currículo', 'hint': 'Abre a caixa de impressão do navegador. Escolha "Salvar como PDF."', 'social': 'Portfólio e links', 'present': 'Presente'},
  },
 }
 
@@ -168,57 +138,115 @@ CSS = """
 body { font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; color: #1c1c1c; font-size: var(--fs); line-height: 1.5; }
 .head { background: #1c1c1c; padding: 22pt 25.5pt 16pt; }
 .head h1 { color: #fff; font-size: 20pt; line-height: 1.2; }
-.head .tag { color: #c9c9cc; font-size: 8.8pt; margin-top: 8pt; }
-.head .contact { color: #a9a9ad; font-size: 8.2pt; margin-top: 8pt; }
+.head .tag { color: #c9c9cc; font-size: 9.4pt; margin-top: 6pt; }
+.head .contact { color: #a9a9ad; font-size: 8.4pt; margin-top: 8pt; }
 .head .contact span + span::before { content: '  ·  '; white-space: pre; }
+.head .contact a { color: #e0b65c; }
 main { padding: 0 25.5pt; }
-h2 { font-size: 11pt; padding-bottom: 3pt; border-bottom: 1px solid #e3e3e3; margin: 15pt 0 6pt; break-after: avoid; }
-.links p { font-size: 8.2pt; color: #7a7a7a; line-height: 1.75; }
+h2 { font-size: 11pt; padding-bottom: 3pt; border-bottom: 1px solid #e3e3e3; margin: 14pt 0 6pt; break-after: avoid; }
 a { color: #8f5f00; text-decoration: none; }
 .summary p { margin-bottom: 4.5pt; }
 .jobs { border-left: 1px solid #d6d6d6; margin-left: 2.5pt; }
-.job { position: relative; padding-left: 12pt; margin-bottom: 5pt; }
+.job { position: relative; padding-left: 12pt; margin-bottom: 7pt; break-inside: avoid; }
 .job::before { content: ''; position: absolute; left: -4.6pt; top: 2.5pt; width: 6pt; height: 6pt; border: 1.6pt solid #8f5f00; border-radius: 50%; background: #fff; }
-.job h3 { font-size: 9.6pt; margin-bottom: 3pt; break-after: avoid; }
+.job h3 { font-size: 9.8pt; margin-bottom: 3pt; break-after: avoid; }
 .job h3 .date { color: #8f5f00; }
 .job h3 .sep { color: #1c1c1c; font-weight: normal; }
+.job h3 .meta { color: #7a7a7a; font-weight: normal; }
 ul { list-style: none; }
 li { position: relative; padding-left: 10pt; color: #333; margin-bottom: 2.6pt; break-inside: avoid; }
 li::before { content: ''; position: absolute; left: 1pt; top: 0.62em; width: 2.6pt; height: 2.6pt; background: #7a7a7a; }
 .job li { margin-left: 1pt; }
-h4 { font-size: 9.2pt; color: #8a8a8a; margin: 8pt 0 3pt; break-after: avoid; }
-.skills li, .lang li { color: #1c1c1c; }
+.skills p { margin-bottom: 2.6pt; }
+.skills b { font-weight: bold; }
 .edu h3 { font-size: 9.6pt; font-weight: normal; }
 .edu h3 .date { color: #8f5f00; font-weight: bold; }
 .edu p { font-size: 8.2pt; color: #7a7a7a; }
 """
 
-def build(key):
+
+def pdf_html(key):
     d = DATA[key]
-    fs = '9pt' if key == 'EN' else '8.6pt'
     h = d['h']
     jobs = ''.join(
-        f'<section class="job"><h3><span class="date">{e(date)}</span> <span class="sep">&nbsp;|&nbsp;</span> {e(role)}</h3><ul>'
-        + ''.join(f'<li>{e(b)}</li>' for b in bullets) + '</ul></section>'
-        for date, role, bullets in d['jobs'])
-    skills = ''.join(f'<h4>{e(t)}</h4><ul><li>{e(s)}</li></ul>' for t, s in d['skills'])
-    date, deg, school = d['edu']
+        f'<section class="job"><h3><span class="date">{e(a)} – {e(b)}</span> <span class="sep">&nbsp;|&nbsp;</span> '
+        f'{e(role)}, {e(co)} <span class="meta">({e(pill)} · {e(loc)})</span></h3><ul>'
+        + ''.join(f'<li>{e(x)}</li>' for x in bullets) + '</ul></section>'
+        for a, b, role, co, _k, pill, loc, bullets in d['jobs'])
+    skills = ''.join(f'<p><b>{e(t)}:</b> {e(s)}</p>' for t, s in d['skills'])
+    contact = [f'<span>{e(c)}</span>' for c in d['contact']]
+    # Portfolio link carries UTM so GA4 shows how many visits come from the PDF.
+    utm = f'?utm_source=cv&utm_medium=pdf&utm_campaign=resume-2026-12&utm_content={key.lower()}'
+    contact += [f'<span><a href="{u + utm if "cristofolini.site" in u else u}">{e(u.replace("https://", "").rstrip("/"))}</a></span>'
+                for _l, u in LINKS]
+    a, b, deg, school = d['edu']
     return f"""<!doctype html><html lang="{d['lang']}"><head><meta charset="utf-8">
 <title>Dhiego Pires Cristofolini - Senior Product Designer</title>
-<style>:root{{--fs:{fs}}}{CSS}</style></head><body>
+<style>:root{{--fs:9.2pt}}{CSS}</style></head><body>
 <header class="head"><h1>Dhiego Pires Cristofolini</h1>
-<p class="tag">Senior Product Designer | Design Systems, Accessibility (WCAG 2.2 AA) &amp; AI-assisted Workflows | B2B SaaS &amp; Conversion-Driven UX</p>
-<p class="contact">{''.join(f'<span>{e(c)}</span>' for c in d['contact'])}</p></header>
+<p class="tag">{e(d['tag'])}</p>
+<p class="contact">{''.join(contact)}</p></header>
 <main>
-<section class="links"><h2>{e(h[0])}</h2>{''.join(f'<p>{e(l)}: <a href="{u}">{u}</a></p>' for l, u in d['links'])}</section>
 <section class="summary"><h2>{e(h[1])}</h2>{''.join(f'<p>{e(p)}</p>' for p in d['summary'])}</section>
 <section><h2>{e(h[2])}</h2><div class="jobs">{jobs}</div></section>
 <section class="skills"><h2>{e(h[3])}</h2>{skills}</section>
 <section class="lang"><h2>{e(h[4])}</h2><ul><li>{e(d['languages'])}</li></ul></section>
-<section class="edu"><h2>{e(h[5])}</h2><h3><span class="date">{e(date)}</span> &nbsp;|&nbsp; {e(deg)}</h3><p>{e(school)}</p></section>
+<section class="edu"><h2>{e(h[5])}</h2><h3><span class="date">{e(a)} – {e(b)}</span> &nbsp;|&nbsp; {e(deg)}</h3><p>{e(school)}</p></section>
 </main></body></html>"""
+
+
+SVG = ('<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>'
+       '<polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>')
+
+
+def section(label, inner):
+    return (f'<section aria-label="{e(label)}" class="resume-section">\n<div class="container">\n'
+            f'<p class="resume-section__label">{e(label)}</p>\n{inner}\n</div>\n</section>\n')
+
+
+def site_html(key):
+    d = DATA[key]
+    s = d['site']
+    h = d['h']
+    meta = '\n<span>·</span>\n'.join(f'<span>{e(c)}</span>' for c in d['contact'])
+    out = (f'\n<header class="resume-header">\n<div class="container">\n'
+           f'<h1 class="resume-header__name">DHIEGO PIRES CRISTOFOLINI</h1>\n'
+           f'<p class="resume-header__tagline">{e(d["tag"])}</p>\n'
+           f'<p class="resume-header__meta">\n{meta}\n</p>\n'
+           f'<div class="resume-header__actions">\n<button class="btn-shiny resume-print-btn" type="button">\n'
+           f'<span class="btn-shiny-label">\n              {e(s["download"])}\n              {SVG}\n</span>\n</button>\n'
+           f'<span class="resume-header__hint">{e(s["hint"])}</span>\n</div>\n</div>\n</header>\n')
+    links = ''.join(f'<li>{e(l)}: <a href="{u}"' + ('' if 'cristofolini.site' in u else ' rel="noopener noreferrer" target="_blank"')
+                    + f'>{u}</a></li>\n' for l, u in LINKS)
+    out += section(s['social'], f'<ul class="resume-links">\n{links}</ul>')
+    out += section(h[1], '\n'.join(f'<p class="resume-summary">{e(p)}</p>' for p in d['summary']))
+    entries = []
+    for i, (a, b, role, co, kind, pill, loc, bullets) in enumerate(d['jobs']):
+        cur = ' is-current' if i == 0 else ''
+        lis = ''.join(f'<li>{e(x)}</li>\n' for x in bullets)
+        entries.append(
+            f'<div class="timeline-entry{cur}">\n<span class="tLB timeline-entry__date">{e(a)} - {e(b)}</span>\n<div>\n'
+            f'<p class="timeline-entry__role">{e(role)}</p>\n'
+            f'<p class="timeline-entry__company"><span class="exp-pill exp-pill--{kind}">{e(pill)}</span><span>{e(co)} · {e(loc)}</span></p>\n'
+            f'<ul class="timeline-entry__desc">\n{lis}</ul>\n</div>\n</div>\n')
+    out += section(h[2], f'<div class="timeline">\n{"".join(entries)}</div>')
+    groups = ''.join(f'<div class="resume-skill-group">\n<p class="resume-skill-group__label">{e(t)}</p>\n'
+                     f'<p class="resume-skill-group__list">{e(x)}</p>\n</div>\n' for t, x in d['skills'])
+    out += section(h[3], f'<div class="resume-skills-grid">\n{groups}</div>')
+    out += section(h[4], f'<p class="resume-skill-group__list">{e(d["languages"])}</p>')
+    a, b, deg, school = d['edu']
+    out += section(h[5], f'<p class="resume-edu__degree">{e(a)} - {e(b)} · {e(deg)}</p>\n<p class="resume-edu__school">{e(school)}</p>')
+    return out
+
 
 for k in DATA:
     with open(os.path.join(HERE, f'{k}.html'), 'w', encoding='utf-8') as f:
-        f.write(build(k))
+        f.write(pdf_html(k))
+    jp = os.path.join(ROOT, 'src', 'content', 'pages', f'resume.{k.lower()}.json')
+    with open(jp, encoding='utf-8') as f:
+        page = json.load(f)
+    page['html'] = site_html(k)
+    with open(jp, 'w', encoding='utf-8') as f:
+        json.dump(page, f, ensure_ascii=False, indent=1)
+        f.write('\n')
 print('ok')
